@@ -1,0 +1,46 @@
+{
+  "name": "apgc-proposal-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vision Hygiene Systems APGC proposal tool: field-survey counts in, cost-benefit PDF and client deck PDF out.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "render:sample": "tsx scripts/render-sample.mts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@neondatabase/serverless": "^1.2.2",
+    "@sparticuz/chromium": "^158.0.1",
+    "bcryptjs": "^3.0.3",
+    "iron-session": "^9.1.1",
+    "mustache": "^4.2.0",
+    "next": "^16.5.3",
+    "puppeteer-core": "^26.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.48.0",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mustache": "^4.2.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "pdf-lib": "^1.17.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

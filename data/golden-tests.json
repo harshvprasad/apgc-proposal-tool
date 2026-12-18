@@ -1,0 +1,82 @@
+{
+ "tolerance_inr": 1,
+ "per_unit": {
+  "bo_urinal": {
+   "existing_cost_per_year": 5157.5,
+   "water_kl_per_year": 11.25,
+   "five_year_net_saving": 14787.5,
+   "payback_months": 19
+  },
+  "bo_tap": {
+   "existing_cost_per_year": 7592.5,
+   "water_kl_per_year": 21.15,
+   "five_year_net_saving": 25162.5,
+   "payback_months": 16
+  },
+  "ac_urinal": {
+   "existing_cost_per_year": 4425.1,
+   "water_kl_per_year": 11.25,
+   "five_year_net_saving": 11125.5,
+   "payback_months": 22
+  },
+  "ac_tap": {
+   "existing_cost_per_year": 5810.1,
+   "water_kl_per_year": 21.15,
+   "five_year_net_saving": 16250.5,
+   "payback_months": 21
+  },
+  "manual_urinal": {
+   "existing_cost_per_year": 7250.0,
+   "water_kl_per_year": 45.0,
+   "five_year_net_saving": 25250.0,
+   "payback_months": 14
+  },
+  "manual_tap": {
+   "existing_cost_per_year": 9612.5,
+   "water_kl_per_year": 60.75,
+   "five_year_net_saving": 35262.5,
+   "payback_months": 13
+  }
+ },
+ "sample_site": {
+  "inputs": {
+   "client_name": "Test Client",
+   "site_name": "Test Site, Mumbai",
+   "counts": {
+    "bo_urinal": 40,
+    "bo_tap": 60,
+    "ac_urinal": 10,
+    "ac_tap": 20,
+    "manual_urinal": 5,
+    "manual_tap": 15
+   }
+  },
+  "expected": {
+   "total_units": 150,
+   "apgc_investment_inr": 1371000,
+   "annual_existing_cost_inr": 1002740.5,
+   "five_year_net_saving_inr": 3192702.5,
+   "water_saved_kl_per_year": 3390.75,
+   "batteries_avoided_per_year": 1920,
+   "site_payback_months": 17
+  }
+ },
+ "slide3_stat": {
+  "bo_tap_upkeep_inr": 4420,
+  "bo_tap_upkeep_pct": 64
+ },
+ "edge_cases": [
+  {
+   "counts": "all zero",
+   "expected": "form rejects: at least one fixture count must be above 0"
+  },
+  {
+   "counts": "bo_tap = 5001",
+   "expected": "form rejects: max 5,000 per fixture type"
+  },
+  {
+   "counts": "only manual_tap = 1",
+   "expected": "one row in tables; payback 13 months"
+  }
+ ]
+}

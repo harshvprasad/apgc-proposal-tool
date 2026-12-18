@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="http://apgc.local/">
+<style>{{{fonts_css}}}{{{cba_css}}}</style></head>
+<body>
+<div class="page" id="p1">
+  <div class="band">
+    <img src="/assets/brand/vision-logo.png" alt="Vision logo">
+    <div class="right">
+      <p class="kicker">Cost-benefit analysis · APGC retrofit</p>
+      <h1>{{client_name}}</h1>
+      <p class="meta">{{site_name}} · {{meeting_date}} · Ref {{proposal_ref}}</p>
+      {{#client_logo_url}}<img class="clogo" src="{{client_logo_url}}" alt="{{client_name}}">{{/client_logo_url}}
+    </div>
+  </div>
+  <p class="section-title">What switching to APGC means for {{site_name}}</p>
+  <div class="kpis">
+    <div class="kpi"><div class="n">{{investment_inr}}</div><div class="l">APGC investment</div></div>
+    <div class="kpi"><div class="n">{{annual_saving_inr}}</div><div class="l">Annual saving (years 1–2)</div></div>
+    <div class="kpi"><div class="n">{{five_year_net_inr}}</div><div class="l">5-year net saving</div></div>
+    <div class="kpi"><div class="n">{{site_payback_display}}</div><div class="l">Site payback</div></div>
+    <div class="kpi"><div class="n">{{water_saved_display}}</div><div class="l">Water saved / year</div></div>
+    <div class="kpi"><div class="n">{{batteries_avoided_display}}</div><div class="l">Batteries avoided / year</div></div>
+  </div>
+  <p class="section-title">Fixture-by-fixture comparison</p>
+  <table class="{{table_class}}">
+    <tr><th>Existing fixture type</th><th class="r">Units (field survey)</th><th class="r">Existing cost / unit / yr</th><th class="r">Saving / yr*</th><th class="r">APGC investment</th><th class="r">5-yr net saving</th><th class="r">Payback</th></tr>
+    {{#rows}}<tr><td>{{label}}</td><td class="r">{{units}}</td><td class="r">{{existing_cost_unit_inr}}</td><td class="r">{{annual_saving_inr}}</td><td class="r">{{investment_inr}}</td><td class="r">{{five_year_net_inr}}</td><td class="r">{{payback_display}}</td></tr>{{/rows}}
+    <tr class="total"><td>Total</td><td class="r">{{total_units}}</td><td class="r"></td><td class="r">{{annual_saving_inr}}</td><td class="r">{{investment_inr}}</td><td class="r">{{five_year_net_inr}}</td><td class="r">{{site_payback_display}}</td></tr>
+  </table>
+  <p class="note">Figures exclude GST. APGC prices include installation. Based on the field survey count of {{total_units}} fixtures.<br>* Saving / yr (yrs 1–2): the existing running cost that APGC removes, before the AMC starts in year {{amc_start_year}}. The 5-year net saving and payback include the AMC.</p>
+  <div class="content-end"></div>
+  <div class="foot"><div><span>Vision Hygiene Systems Pvt. Ltd. · info@vhsindia.com · +91 99877 68507 · Factory: Tuem IDC, Goa</span><span>Page 1/2</span></div><div><span>Ref {{proposal_ref}} · Assumptions version {{assumptions_version}}</span><span>Figures exclude GST</span></div></div>
+</div>
+<div class="page" id="p2">
+  <div class="band">
+    <img src="/assets/brand/vision-logo.png" alt="Vision logo">
+    <div class="right">
+      <p class="kicker">How the numbers are built</p>
+      <h1>{{client_name}}</h1>
+      <p class="meta">{{site_name}} · {{meeting_date}} · Ref {{proposal_ref}}</p>
+    </div>
+  </div>
+  <p class="section-title">Existing cost per unit per year, by component</p>
+  <table class="{{table_class}}">
+    <tr><th>Component</th>{{#breakdown.headers}}<th class="r">{{.}}</th>{{/breakdown.headers}}</tr>
+    {{#breakdown.rows}}<tr{{#is_total}} class="total"{{/is_total}}><td>{{label}}</td>{{#cells}}<td class="r">{{.}}</td>{{/cells}}</tr>{{/breakdown.rows}}
+  </table>
+  <p class="section-title">Assumptions</p>
+  <ul class="assume">{{#assumption_lines}}<li>{{.}}</li>{{/assumption_lines}}</ul>
+  <p class="section-title">Method</p>
+  <ol class="method">{{#method_lines}}<li>{{.}}</li>{{/method_lines}}</ol>
+  <p class="note">Figures exclude GST. APGC prices include installation.</p>
+  <div class="content-end"></div>
+  <div class="foot"><div><span>Vision Hygiene Systems Pvt. Ltd. · info@vhsindia.com · +91 99877 68507 · Factory: Tuem IDC, Goa</span><span>Page 2/2</span></div><div><span>Ref {{proposal_ref}} · Assumptions version {{assumptions_version}}</span><span>Figures exclude GST</span></div></div>
+</div>
+</body></html>

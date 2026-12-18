@@ -1,0 +1,7 @@
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#1C2126}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+section:last-of-type{page-break-after:auto;break-after:auto}
+aside{display:none}

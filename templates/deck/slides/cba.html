@@ -1,0 +1,15 @@
+<section id="cba">
+<img class="logo" src="/assets/brand/vision-logo.png" alt="Vision logo">
+<p class="eyebrow">Analysis findings · {{site_name}}</p>
+<h2>The cost-benefit equation for {{client_name}}</h2>
+<div class="band"><p><b>Annual saving</b> = batteries + water + sensor &amp; valve replacements + maintenance &nbsp;→&nbsp; <b>Payback</b> = APGC investment ÷ annual saving</p></div>
+<div class="card" style="margin-top:20px;padding:24px 32px">
+<table class="tbl">
+<tr><th>Existing fixtures (field survey)</th><th class="r">Units</th><th class="r">Saving / year</th><th class="r">APGC investment</th><th class="r">5-yr net saving</th><th class="r">Payback</th></tr>
+{{#rows}}<tr><td>{{label}}</td><td class="r">{{units}}</td><td class="r">{{annual_saving_inr}}</td><td class="r">{{investment_inr}}</td><td class="r">{{five_year_net_inr}}</td><td class="r">{{payback_display}}</td></tr>{{/rows}}
+<tr class="total"><td>Total</td><td class="r">{{total_units}}</td><td class="r">{{annual_saving_inr}}</td><td class="r">{{investment_inr}}</td><td class="r">{{five_year_net_inr}}</td><td class="r">{{payback_display}}</td></tr>
+</table>
+</div>
+<p class="pay" style="margin-top:16px"><b>{{site_payback_display}} site payback</b> · {{water_saved_display}} of water and {{batteries_avoided_display}} batteries saved every year</p>
+<div class="foot"><p>Vision Hygiene Systems Pvt. Ltd. · Ref {{proposal_ref}}</p><p>7</p></div>
+</section>

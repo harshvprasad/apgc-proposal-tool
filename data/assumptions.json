@@ -1,0 +1,38 @@
+{
+  "version": "2026-12-07.1",
+  "currency": "INR",
+  "notes": "Single source of truth for every calculation. Agents cannot edit. Admins edit through /admin; every save creates a new version. Prices exclude GST; APGC prices include installation.",
+  "global": {
+    "horizon_years": 5,
+    "operating_days_per_year": 300,
+    "water_tariff_inr_per_kl": 150,
+    "uses_per_fixture_per_day": 150,
+    "tap_quick_wash_share": 0.6,
+    "electricity_inr_per_kwh": 10,
+    "mains_sensor_standby_watts": 1,
+    "standby_hours_per_year": 8760
+  },
+  "apgc": {
+    "urinal_price_inr": 8000,
+    "tap_price_inr": 9800,
+    "warranty_years": 2,
+    "amc_inr_per_unit_per_year_after_warranty": 1000
+  },
+  "reference": {
+    "bo_tap_price_inr": 6900,
+    "comment": "Typical battery sensor tap price, used only for the slide 3 upkeep-as-%-of-price stat."
+  },
+  "baselines": {
+    "bo_urinal":     { "label": "Battery-operated urinal flushers", "kind": "urinal", "batteries_per_year": 12, "battery_cost_inr": 50, "mains_powered": false, "sensor_failure_rate": 0.20, "sensor_cost_inr": 5500, "solenoid_failure_rate": 0.15, "solenoid_cost_inr": 1800, "adaptor_failure_rate": 0, "adaptor_cost_inr": 0, "labour_inr_per_year": 1500, "water_saved_l_per_flush": 0.25 },
+    "bo_tap":        { "label": "Battery-operated taps", "kind": "tap", "batteries_per_year": 24, "battery_cost_inr": 50, "mains_powered": false, "sensor_failure_rate": 0.20, "sensor_cost_inr": 3500, "solenoid_failure_rate": 0.15, "solenoid_cost_inr": 1800, "adaptor_failure_rate": 0, "adaptor_cost_inr": 0, "labour_inr_per_year": 2250, "water_saved_l_quick_wash": 0.25, "water_saved_l_thorough_wash": 0.8 },
+    "ac_urinal":     { "label": "Electricity-operated urinal flushers", "kind": "urinal", "batteries_per_year": 0, "battery_cost_inr": 0, "mains_powered": true, "sensor_failure_rate": 0.20, "sensor_cost_inr": 5500, "solenoid_failure_rate": 0.15, "solenoid_cost_inr": 1800, "adaptor_failure_rate": 0.10, "adaptor_cost_inr": 800, "labour_inr_per_year": 1200, "water_saved_l_per_flush": 0.25 },
+    "ac_tap":        { "label": "Electricity-operated taps", "kind": "tap", "batteries_per_year": 0, "battery_cost_inr": 0, "mains_powered": true, "sensor_failure_rate": 0.20, "sensor_cost_inr": 3500, "solenoid_failure_rate": 0.15, "solenoid_cost_inr": 1800, "adaptor_failure_rate": 0.10, "adaptor_cost_inr": 800, "labour_inr_per_year": 1500, "water_saved_l_quick_wash": 0.25, "water_saved_l_thorough_wash": 0.8 },
+    "manual_urinal": { "label": "Manual urinal flushers", "kind": "urinal", "batteries_per_year": 0, "battery_cost_inr": 0, "mains_powered": false, "sensor_failure_rate": 0, "sensor_cost_inr": 0, "solenoid_failure_rate": 0, "solenoid_cost_inr": 0, "adaptor_failure_rate": 0, "adaptor_cost_inr": 0, "labour_inr_per_year": 500, "water_saved_l_per_flush": 1.0 },
+    "manual_tap":    { "label": "Manual taps", "kind": "tap", "batteries_per_year": 0, "battery_cost_inr": 0, "mains_powered": false, "sensor_failure_rate": 0, "sensor_cost_inr": 0, "solenoid_failure_rate": 0, "solenoid_cost_inr": 0, "adaptor_failure_rate": 0, "adaptor_cost_inr": 0, "labour_inr_per_year": 500, "water_saved_l_quick_wash": 0.65, "water_saved_l_thorough_wash": 2.4 }
+  },
+  "sources": {
+    "excel_roi_nov_2026": ["horizon_years", "operating_days_per_year", "water_tariff_inr_per_kl", "apgc prices", "warranty/AMC", "sensor & solenoid failure rates and costs", "battery-operated labour"],
+    "cba_pdf_2024": ["batteries_per_year", "uses_per_fixture_per_day", "tap water per wash"],
+    "estimate_dec_2026": ["electricity-operated and manual baselines", "manual urinal 1 L/flush saving", "electricity tariff", "reference bo_tap price"]
+  }
+}

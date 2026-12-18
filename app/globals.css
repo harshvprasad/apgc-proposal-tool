@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@theme {
+  --color-cream: #FAF8F3;
+  --color-sand: #F2ECE1;
+  --color-ink: #1C2126;
+  --color-amber: #F0A020;
+  --color-amber-text: #9A5800;
+  --color-body: #4A4F55;
+  --color-line: #E4DCCD;
+  --font-sans: "Inter", Arial, sans-serif;
+  --font-display: "Space Grotesk", Arial, sans-serif;
+}
+@font-face{font-family:'Inter';font-weight:400;src:url('/fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;src:url('/fonts/inter-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:600;src:url('/fonts/space-grotesk-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;src:url('/fonts/space-grotesk-latin-700-normal.woff2') format('woff2')}
+body{background:var(--color-cream);color:var(--color-ink)}
+h1,h2,h3{font-family:var(--font-display)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border-radius:.6rem;padding:.6rem 1rem;font-weight:600;font-size:.9rem;transition:opacity .15s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--color-ink);color:#F5F1EA}
+.btn-amber{background:var(--color-amber);color:var(--color-ink)}
+.btn-ghost{border:1px solid var(--color-line);background:#FFFDF9;color:var(--color-ink)}
+.card{background:#FFFDF9;border:1px solid var(--color-line);border-radius:1rem;padding:1.25rem}
+.field{display:block;width:100%;border:1px solid var(--color-line);border-radius:.6rem;padding:.55rem .75rem;background:#fff;font-size:.95rem}
+.field:focus{outline:2px solid var(--color-amber);outline-offset:0}
+.label{display:block;font-size:.8rem;font-weight:600;color:var(--color-body);margin-bottom:.3rem}
+.err{background:#FDECEC;color:#8A1C1C;border-radius:.6rem;padding:.6rem .8rem;font-size:.9rem}
+.ok{background:#EAF6EC;color:#1D5E2A;border-radius:.6rem;padding:.6rem .8rem;font-size:.9rem}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem}
+table.t th:not(.text-right){text-align:left}
+table.t th{font-size:.78rem;color:var(--color-body);font-weight:600;padding:.5rem;border-bottom:1px solid var(--color-line)}
+table.t td{padding:.5rem;border-bottom:1px solid var(--color-line)}
