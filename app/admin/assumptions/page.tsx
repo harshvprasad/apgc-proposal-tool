@@ -33,8 +33,8 @@ export default async function AssumptionsPage() {
         <div className="card mb-6">
           <h2 className="mb-2 font-semibold">Changes from {previous.version}</h2>
           {changed.length === 0 ? <p className="text-sm text-body">No value changes.</p> : (
-            <table className="t"><thead><tr><th>Value</th><th className="text-right">Was</th><th className="text-right">Now</th></tr></thead>
-              <tbody>{changed.map((k) => <tr key={k}><td className="font-mono text-xs">{k}</td><td className="text-right">{String(prevFlat[k])}</td><td className="text-right font-semibold">{String(flat[k])}</td></tr>)}</tbody></table>
+            <div className="overflow-x-auto" role="region" aria-label="Changed values" tabIndex={0}><table className="t"><thead><tr><th scope="col">Value</th><th scope="col" className="text-right">Was</th><th scope="col" className="text-right">Now</th></tr></thead>
+              <tbody>{changed.map((k) => <tr key={k}><td className="font-mono text-xs">{k}</td><td className="text-right">{String(prevFlat[k])}</td><td className="text-right font-semibold">{String(flat[k])}</td></tr>)}</tbody></table></div>
           )}
           <p className="mt-2 text-sm text-body">Note: {current.note}</p>
         </div>
@@ -47,7 +47,7 @@ export default async function AssumptionsPage() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {keys.map((k) => (
                 <label key={k} className="block">
-                  <span className="label font-mono">{k.split(".").pop()}</span>
+                  <span className="label break-all font-mono">{k.split(".").pop()}</span>
                   {typeof flat[k] === "boolean" ? (
                     <select className="field" name={`v:${k}`} defaultValue={String(flat[k])}><option value="true">true</option><option value="false">false</option></select>
                   ) : (
@@ -62,15 +62,15 @@ export default async function AssumptionsPage() {
           <label className="block"><span className="label">Why are these values changing? (saved with the version)</span><input className="field" name="note" required minLength={5} /></label>
           <div className="text-xs text-body">
             <p className="font-semibold">Where the current values come from</p>
-            {Object.entries(sources).map(([s, items]) => <p key={s}><span className="font-mono">{s}</span>: {(items as string[]).join(", ")}</p>)}
+            {Object.entries(sources).map(([s, items]) => <p key={s} className="break-words"><span className="font-mono">{s}</span>: {(items as string[]).join(", ")}</p>)}
           </div>
         </div>
       </SimpleForm>
 
       <div className="card mt-6">
         <h2 className="mb-2 font-semibold">Version history</h2>
-        <table className="t"><thead><tr><th>Version</th><th>Saved by</th><th>When</th><th>Note</th></tr></thead>
-          <tbody>{versions.map((v) => <tr key={v.id}><td>{v.version}</td><td>{v.created_by}</td><td>{new Date(v.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</td><td>{v.note}</td></tr>)}</tbody></table>
+        <div className="overflow-x-auto" role="region" aria-label="Version history" tabIndex={0}><table className="t"><thead><tr><th scope="col">Version</th><th scope="col">Saved by</th><th scope="col">When</th><th scope="col">Note</th></tr></thead>
+          <tbody>{versions.map((v) => <tr key={v.id}><td>{v.version}</td><td>{v.created_by}</td><td>{new Date(v.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</td><td className="wrap">{v.note}</td></tr>)}</tbody></table></div>
       </div>
     </Shell>
   );

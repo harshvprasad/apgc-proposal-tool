@@ -30,14 +30,14 @@ export default function NewProposalForm({ assumptions, today }: { assumptions: A
         <section className="card space-y-4">
           <h2 className="text-lg font-semibold">Client and site</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block"><span className="label">Company name</span><input className="field" name="client_name" required minLength={2} maxLength={80} placeholder="e.g. Oracle India" /></label>
+            <label className="block"><span className="label">Company name</span><input className="field" name="client_name" autoComplete="organization" required minLength={2} maxLength={80} placeholder="e.g. Oracle India" /></label>
             <label className="block"><span className="label">Site</span><input className="field" name="site_name" required minLength={2} maxLength={80} placeholder="e.g. Oracle Campus, Mumbai" /></label>
             <label className="block"><span className="label">Meeting date</span><input className="field" name="meeting_date" type="date" defaultValue={today} required /></label>
-            <label className="block"><span className="label">Client email(s), optional</span><input className="field" name="client_emails" placeholder="name@client.com, other@client.com" /></label>
+            <label className="block"><span className="label">Client email(s), optional</span><input className="field" name="client_emails" type="text" inputMode="email" autoComplete="off" aria-describedby="emails-hint" placeholder="name@client.com, other@client.com" /><span id="emails-hint" className="sr-only">Separate several addresses with commas.</span></label>
           </div>
           <label className="block">
             <span className="label">Client logo, optional (PNG, JPG or SVG, up to 1 MB)</span>
-            <input className="block text-sm" name="client_logo" type="file" accept="image/png,image/jpeg,image/svg+xml" />
+            <input className="block w-full text-sm" name="client_logo" type="file" accept="image/png,image/jpeg,image/svg+xml" />
           </label>
         </section>
 
@@ -56,22 +56,24 @@ export default function NewProposalForm({ assumptions, today }: { assumptions: A
                   max={MAX_PER_TYPE}
                   step={1}
                   placeholder="0"
+                  aria-describedby="counts-hint"
+                  aria-invalid={counts[k] !== "" && !(Number.isInteger(Number(counts[k])) && Number(counts[k]) >= 0 && Number(counts[k]) <= MAX_PER_TYPE) ? true : undefined}
                   value={counts[k]}
                   onChange={(e) => setCounts({ ...counts, [k]: e.target.value })}
                 />
               </label>
             ))}
           </div>
-          <p className="text-xs text-body">Whole numbers, 0 to 5,000 for each type. At least one must be above 0.</p>
+          <p id="counts-hint" className="text-xs text-body">Whole numbers, 0 to 5,000 for each type. At least one must be above 0.</p>
         </section>
         <Messages state={state} />
       </div>
 
-      <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
+      <aside aria-labelledby="totals-heading" className="space-y-4 lg:sticky lg:top-6 lg:self-start">
         <div className="card space-y-3">
-          <h2 className="text-lg font-semibold">Live totals</h2>
+          <h2 id="totals-heading" className="text-lg font-semibold">Live totals</h2>
           {empty ? (
-            <p className="text-sm text-body">Enter at least one count to see the saving.</p>
+            <p id="totals-empty" className="text-sm text-body">Enter at least one count to see the saving.</p>
           ) : (
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <Kpi label="Fixtures" value={formatCount(r.units)} />
@@ -83,10 +85,11 @@ export default function NewProposalForm({ assumptions, today }: { assumptions: A
               <Kpi label="Batteries avoided / year" value={formatCount(r.batteries_year)} />
             </dl>
           )}
-          {parsed.bad && <p className="err">Counts must be whole numbers from 0 to 5,000.</p>}
+          {parsed.bad && <p role="alert" className="err">Counts must be whole numbers from 0 to 5,000.</p>}
+          <p aria-live="polite" className="sr-only">{empty ? "" : `Annual saving ${formatInr(r.annual_saving)}, payback ${formatPayback(r.site_payback_months)}.`}</p>
           <p className="text-xs text-body">Figures exclude GST. APGC prices include installation.</p>
         </div>
-        <button className="btn btn-amber w-full" disabled={pending || empty || parsed.bad}>
+        <button className="btn btn-amber w-full" disabled={pending || empty || parsed.bad} aria-describedby={empty ? "totals-empty" : undefined}>
           {pending ? "Generating…" : "Generate proposal"}
         </button>
       </aside>

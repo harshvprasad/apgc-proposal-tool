@@ -21,7 +21,7 @@ export default async function EmailPage({ params }: { params: Promise<{ ref: str
   const configured = emailConfigured();
   return (
     <Shell user={user}>
-      <Link href={`/proposals/${ref}`} className="text-sm text-body hover:underline">← Back to {ref}</Link>
+      <Link href={`/proposals/${ref}`} className="inline-flex min-h-[44px] items-center rounded-md text-sm text-body hover:underline">← Back to {ref}</Link>
       <h1 className="mb-1 mt-2 text-2xl font-semibold">Email the proposal</h1>
       <p className="mb-5 text-sm text-body">Check the preview. Nothing is sent until you press Send.</p>
       {!configured && (
@@ -29,9 +29,9 @@ export default async function EmailPage({ params }: { params: Promise<{ ref: str
       )}
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="card space-y-3">
-          <p className="text-sm"><b>From:</b> Vision Hygiene Systems &lt;{emailFrom()}&gt; · <b>Reply-to:</b> {user.email}</p>
+          <p className="break-words text-sm"><b>From:</b> Vision Hygiene Systems &lt;{emailFrom()}&gt; · <b>Reply-to:</b> {user.email}</p>
           <p className="text-sm"><b>Subject:</b> {c.subject}</p>
-          <div className="rounded-lg border border-line bg-white p-4" dangerouslySetInnerHTML={{ __html: c.html }} />
+          <div className="overflow-x-auto break-words rounded-lg border border-line bg-white p-4" dangerouslySetInnerHTML={{ __html: c.html }} />
           <p className="text-sm text-body"><b>Attachments:</b> {cbaFileName(v)} and {deckFileName(v)}</p>
         </div>
         <div className="card">
@@ -39,10 +39,10 @@ export default async function EmailPage({ params }: { params: Promise<{ ref: str
             <input type="hidden" name="ref" value={ref} />
             <label className="block">
               <span className="label">To (client emails, comma-separated)</span>
-              <input className="field" name="to" defaultValue={p.inputs.client_emails.join(", ")} required />
+              <input className="field" name="to" type="text" inputMode="email" autoComplete="off" defaultValue={p.inputs.client_emails.join(", ")} required />
             </label>
-            <label className="flex items-start gap-2 text-sm">
-              <input type="checkbox" name="confirm" value="yes" className="mt-1" />
+            <label className="flex min-h-[44px] cursor-pointer items-start gap-3 py-1 text-sm">
+              <input type="checkbox" name="confirm" value="yes" className="mt-0.5 shrink-0" />
               <span>I&apos;ve checked the preview and the recipients.</span>
             </label>
           </SimpleForm>

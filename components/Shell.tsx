@@ -1,34 +1,40 @@
 import Link from "next/link";
 import type { SessionUser } from "@/lib/auth";
 import { logout } from "@/app/actions";
+import NavMenu from "./NavMenu";
 
 export default function Shell({ user, children }: { user: SessionUser; children: React.ReactNode }) {
+  const items = [
+    { href: "/new", label: "New proposal" },
+    { href: "/proposals", label: "Proposals" },
+    ...(user.role === "admin"
+      ? [
+          { href: "/admin/assumptions", label: "Assumptions" },
+          { href: "/admin/users", label: "Users" },
+        ]
+      : []),
+    { href: "/account", label: "Account" },
+  ];
+  const signOut = (
+    <form action={logout}>
+      <button className="nav-link w-full text-body" aria-label={`Sign out ${user.email}`}>Sign out</button>
+    </form>
+  );
   return (
     <div className="min-h-screen">
-      <header className="border-b border-line bg-sand">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <Link href="/new" className="flex items-center gap-3">
+      <header className="relative border-b border-line bg-sand">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-5">
+          <Link href="/new" className="flex min-h-[44px] items-center gap-3 rounded-md">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/brand/vision-logo.png" alt="Vision" className="h-10 w-auto" />
-            <span className="hidden font-display text-sm font-semibold text-amber-text sm:inline">APGC proposal tool</span>
+            <img src="/assets/brand/vision-logo.png" alt="Vision" className="h-9 w-auto sm:h-10" />
+            <span className="sr-only font-display text-sm font-semibold text-amber-text sm:not-sr-only">APGC proposal tool</span>
           </Link>
-          <nav className="flex items-center gap-1 text-sm">
-            <Link className="rounded-md px-3 py-1.5 hover:bg-cream" href="/new">New proposal</Link>
-            <Link className="rounded-md px-3 py-1.5 hover:bg-cream" href="/proposals">Proposals</Link>
-            {user.role === "admin" && (
-              <>
-                <Link className="rounded-md px-3 py-1.5 hover:bg-cream" href="/admin/assumptions">Assumptions</Link>
-                <Link className="rounded-md px-3 py-1.5 hover:bg-cream" href="/admin/users">Users</Link>
-              </>
-            )}
-            <Link className="rounded-md px-3 py-1.5 hover:bg-cream" href="/account">Account</Link>
-            <form action={logout}>
-              <button className="rounded-md px-3 py-1.5 text-body hover:bg-cream" title={user.email}>Sign out</button>
-            </form>
-          </nav>
+          <NavMenu items={items} signOut={signOut} />
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-5 py-8">{children}</main>
+      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6 focus:outline-none sm:px-5 sm:py-8">
+        {children}
+      </main>
     </div>
   );
 }

@@ -15,9 +15,10 @@ export default async function UsersPage() {
     <Shell user={admin}>
       <h1 className="mb-5 text-2xl font-semibold">Users</h1>
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="card overflow-x-auto p-0">
+        <div className="card min-w-0 overflow-x-auto p-0" role="region" aria-labelledby="users-caption" tabIndex={0}>
           <table className="t">
-            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Reset password</th><th></th></tr></thead>
+            <caption id="users-caption" className="sr-only">Users</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Reset password</th><th scope="col"><span className="sr-only">Remove</span></th></tr></thead>
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
@@ -25,14 +26,14 @@ export default async function UsersPage() {
                   <td>{u.email}</td>
                   <td>{effectiveRole(u.email, u.role)}</td>
                   <td>
-                    <SimpleForm action={resetPassword} submitLabel="Set" className="flex items-center gap-2" buttonClass="btn btn-ghost">
+                    <SimpleForm action={resetPassword} submitLabel="Set password" className="flex items-center gap-2" buttonClass="btn btn-ghost">
                       <input type="hidden" name="id" value={u.id} />
-                      <input className="field w-40" name="password" type="password" placeholder="New password" autoComplete="new-password" minLength={10} />
+                      <input className="field w-40" name="password" type="password" aria-label={`New password for ${u.name}`} placeholder="New password" autoComplete="new-password" minLength={10} />
                     </SimpleForm>
                   </td>
                   <td>
                     {u.id !== admin.id && (
-                      <form action={deleteUser}><input type="hidden" name="id" value={u.id} /><button className="text-sm text-[#8A1C1C] hover:underline">Remove</button></form>
+                      <form action={deleteUser}><input type="hidden" name="id" value={u.id} /><button className="nav-link text-sm text-[#8A1C1C] underline-offset-2 hover:underline" aria-label={`Remove ${u.name}`}>Remove</button></form>
                     )}
                   </td>
                 </tr>

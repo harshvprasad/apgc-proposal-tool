@@ -9,7 +9,7 @@ export default async function LoginPage() {
   if ((await userCount()) === 0) redirect("/setup");
   if (await currentUser()) redirect("/new");
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <main id="main" tabIndex={-1} className="flex min-h-screen items-center justify-center px-4 py-8 focus:outline-none">
       <div className="card w-full max-w-sm space-y-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/brand/vision-logo.png" alt="Vision" className="h-14 w-auto" />
@@ -22,6 +22,6 @@ export default async function LoginPage() {
           <label className="block"><span className="label">Password</span><input className="field" name="password" type="password" autoComplete="current-password" required /></label>
         </SimpleForm>
       </div>
-    </div>
+    </main>
   );
 }

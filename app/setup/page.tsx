@@ -9,7 +9,7 @@ export default async function SetupPage() {
   if ((await userCount()) > 0) redirect("/login");
   const allowed = adminEmails();
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <main id="main" tabIndex={-1} className="flex min-h-screen items-center justify-center px-4 py-8 focus:outline-none">
       <div className="card w-full max-w-md space-y-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/brand/vision-logo.png" alt="Vision" className="h-14 w-auto" />
@@ -21,12 +21,12 @@ export default async function SetupPage() {
           </p>
         </div>
         <SimpleForm action={setupFirstAdmin} submitLabel="Create admin">
-          <label className="block"><span className="label">Your name</span><input className="field" name="name" required /></label>
-          <label className="block"><span className="label">Email</span><input className="field" name="email" type="email" required /></label>
+          <label className="block"><span className="label">Your name</span><input className="field" name="name" autoComplete="name" required /></label>
+          <label className="block"><span className="label">Email</span><input className="field" name="email" type="email" autoComplete="email" required /></label>
           <label className="block"><span className="label">Password (10+ characters)</span><input className="field" name="password" type="password" autoComplete="new-password" required minLength={10} /></label>
           <label className="block"><span className="label">Setup token</span><input className="field" name="token" type="password" autoComplete="off" /></label>
         </SimpleForm>
       </div>
-    </div>
+    </main>
   );
 }
